@@ -3,23 +3,23 @@ all: output/message_types.h output/message_types.py output/message_types.ts outp
 
 output/message_types.h: rocketcan.yaml
 	mkdir -p output
-	python genre/genre.py -f message-types-h $< > $@
+	python genre_old/genre.py -f message-types-h $< > $@
 
 output/message_types.py: rocketcan.yaml
 	mkdir -p output
-	python genre/genre.py -f message-types-py $< > $@
+	python genre_old/genre.py -f message-types-py $< > $@
 
 output/message_types.ts: rocketcan.yaml
 	mkdir -p output
-	python genre/genre.py -f message-types-ts $< > $@
+	python genre_old/genre.py -f message-types-ts $< > $@
 
 output/board-id.rst: rocketcan.yaml
 	mkdir -p output
-	python genre/genre.py -f board-id-rst $< > $@
+	python genre_old/genre.py -f board-id-rst $< > $@
 
 output/packet-format.rst: rocketcan.yaml
 	mkdir -p output
-	python genre/genre.py -f packet-format-rst $< > $@
+	python genre_old/genre.py -f packet-format-rst $< > $@
 
 .PHONY: install
 install: output/message_types.h output/message_types.py output/message_types.ts output/board-id.rst output/packet-format.rst
